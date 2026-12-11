@@ -1,0 +1,19 @@
+.auth-logo {
+  width: 151.32px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.auth-header h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #000000;
+  font-style: SemiBold;
+}
+.auth-header p {
+  color: #6c6c6c;
+  font-family: Montserrat;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+}

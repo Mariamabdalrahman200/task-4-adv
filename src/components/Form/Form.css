@@ -1,0 +1,16 @@
+.submit-btn {
+  background-color: #FEAF00;
+}
+.custom-label {
+  color: #6C6C6C;
+}
+
+.custom-input {
+  border-color: #CDCDCD;
+}
+.custom-input::placeholder {
+  color: #CDCDCD;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 100%;
+}

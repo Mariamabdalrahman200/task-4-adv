@@ -1,0 +1,11 @@
+.auth-card-login {
+   
+    max-width: 476px;
+    border-radius: 20px;
+}
+.auth-card-body-login {
+    padding: 42px 30px;
+}
+.login-header {
+  margin-bottom: 50px;
+}

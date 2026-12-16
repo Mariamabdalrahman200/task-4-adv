@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
-import Form from "../../components/Form/Form"
+import Form from "../../components/AuthForm/Form"
 import type { InputInterface, LoginInterface } from "../../interfaces"
 import { Link, useNavigate } from "react-router-dom"
-import { Card } from "react-bootstrap"
+import { Alert, Card } from "react-bootstrap"
 import focalXLogo from "../../assets/img/logo.svg";
 import AuthHeader from "../../components/AuthHeader/AuthHeader"
 import "./LoginPage.css"
@@ -13,6 +13,7 @@ const LoginPage = () => {
         email :"",
         password :""
     })
+    const [errorMessage, setError] = useState("");
 
     const navigate = useNavigate()
     useEffect(()=> {
@@ -28,11 +29,20 @@ const LoginPage = () => {
             .then(res => res.json())
           
             .then(res =>{ 
-                console.log(res)
+                // console.log(res)
+                 if (res.token) {
                 localStorage.setItem("token", `Bearer ${res.token}`)
-          
-            navigate("/dashboard")})
-            .catch(error => console.log(error))
+          localStorage.setItem("userName", res.user.user_name);
+          localStorage.setItem("userImage", res.user.profile_image || "");
+            navigate("/dashboard")}
+        else {
+      setError(res.msg)
+      console.log(errorMessage)
+    }})
+            .catch(error => {console.log(error)
+                  setError(error.message);
+                  console.log(errorMessage)
+            })
 
 
      
@@ -66,7 +76,9 @@ const LoginPage = () => {
                 inputs={inputs}
                 submitTitle="SIGN IN"
                 setData={setData}
+                errorMessage={errorMessage}
             />
+    
 
             <p className="text-center mt-4 mb-0">
                 Don’t have an account?

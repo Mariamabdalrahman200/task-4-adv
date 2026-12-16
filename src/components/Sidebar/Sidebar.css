@@ -1,0 +1,52 @@
+.sidebar-logo {
+  border-left: 4px solid #F8D442;
+  padding-left: 12.34px;
+  height: 23px; width: auto;
+
+    margin-bottom: clamp(20px, 5vh, 54px);
+}
+.sidebar-link {
+ padding: 8px 0 9px 20%;
+  border-radius: 4px;
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+.sidebar-link:hover,
+.sidebar-link.active {
+  background-color: #FEAF00;
+}
+.custom-sidebar .offcanvas-body {
+padding: 25px 38px 31px 39px;
+}
+.sidebar-icon {
+  width: 24px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sidebar-profile {
+  gap: 20px;
+  margin-bottom: clamp(20px, 8vh, 91px);
+}
+.sidebar-avatar {
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-position: top; 
+}
+
+.sidebar-username {
+font-weight: 700;
+font-style: Bold;
+font-size: 17px;
+text-transform: capitalize;
+
+
+}
+.custom-sidebar {
+height: 100vh;
+  background-color: #F2EAE1 !important;
+}
+

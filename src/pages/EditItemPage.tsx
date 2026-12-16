@@ -4,9 +4,11 @@ import type {
   InputInterface,
   ItemInterface,
 } from "../interfaces";
-import Form from "../components/Form/Form";
+import Form from "../components/AuthForm/Form";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import PageHeader from "../components/pageHeader/PageHeader";
+import ProductForm from "../components/productForm/ProductForm";
 
 const EditItemPage = () => {
     const navigate = useNavigate()
@@ -50,24 +52,28 @@ const EditItemPage = () => {
       name: "name",
       placeholder: "Enter the product name",
       oldValue: oldItem.name,
+      label:"Name"
     },
     {
       type: "text",
       name: "price",
       placeholder: "Enter the product price",
       oldValue: oldItem.price,
+      label:"Price"
     },
     {
       type: "file",
       name: "image",
       placeholder: "image",
       oldValue: oldItem.image,
+      label:"Image"
     },
   ];
 
   return (
     <div>
-      <Form inputs={inputs} submitTitle="edit" setData={setData} />
+      <PageHeader title="EDIT ITEM" />
+     <ProductForm inputs={inputs} submitTitle="Save" setData={setData} />
     </div>
   );
 };

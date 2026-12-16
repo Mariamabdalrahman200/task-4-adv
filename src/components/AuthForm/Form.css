@@ -1,6 +1,12 @@
 .submit-btn {
   background-color: #FEAF00;
 }
+.submit-btn:hover,
+.submit-btn:focus,
+.submit-btn:active {
+  background-color: #FEAF00;
+  color: #ffffff;
+}
 .custom-label {
   color: #6C6C6C;
 }
@@ -12,5 +18,4 @@
   color: #CDCDCD;
   font-weight: 400;
   font-size: 12px;
-  line-height: 100%;
 }

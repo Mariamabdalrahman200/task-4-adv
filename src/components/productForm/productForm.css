@@ -1,0 +1,33 @@
+.submit-btn {
+  background-color: #FEAF00;
+  padding: 11px 62px;
+}
+.submit-btn:hover,
+.submit-btn:focus,
+.submit-btn:active {
+  background-color: #FEAF00;
+  color: #ffffff;
+}
+.custom-label {
+  color: #6C6C6C;
+}
+
+.custom-input {
+  border-color: #CDCDCD;
+}
+.custom-input::placeholder {
+  color: #CDCDCD;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.text-inputs-col {
+  gap: 64px; 
+}
+
+.product-form {
+  gap: clamp(40px, 5vw, 76px); 
+}
+.form-row {
+  row-gap: 64px;
+}

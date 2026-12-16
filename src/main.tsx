@@ -6,11 +6,12 @@ import { createBrowserRouter, RouterProvider, type LoaderFunctionArgs } from 're
 import AuthPage from './pages/AuthPage.tsx'
 import LoginPage from './pages/LoginPage/LoginPage.tsx'
 import Root from './pages/Root.tsx'
-import DashBoardPage from './pages/DashBoardPage.tsx'
+import DashBoardPage from './pages/dashboard/DashBoardPage.tsx'
 import RegisterPage from './pages/RegisterPage/RegisterPage.tsx'
 import axios from 'axios'
 import AddItemPage from './pages/AddItemPage.tsx'
 import EditItemPage from './pages/EditItemPage.tsx'
+import ShowItemPage from './pages/showItemPage/ShowItemPage.tsx';
 
 
 const getItems = async()=>{
@@ -63,7 +64,12 @@ const routes = createBrowserRouter([
   { path: "edit/:id",
     element: <EditItemPage />,
     loader: getItem
-  }
+  },
+  {
+        path: "items/:id",
+        element: <ShowItemPage />,
+        loader: getItem
+      }
     ]
   },
   

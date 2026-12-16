@@ -1,0 +1,39 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+margin-top: auto;
+  padding-top: 30px;
+  gap: 5px;
+}
+.pagination-page {
+   width: clamp(32px, 4.2vw, 60px);
+  height: clamp(32px, 4.2vw, 60px);
+  padding: 0;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: white;
+  border: 1px solid #f1f1f1;
+
+  color: #333333;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 13px;
+
+}
+.pagination-page.active-page {
+  background-color: #FEAF00;
+  border-color: #FEAF00;
+  color: white;
+}
+.pagination-page:hover:not(:disabled) {
+  background-color: #FEAF00;
+  border-color: #FEAF00;
+  color: white;
+  transition: all 0.2s ease;
+}

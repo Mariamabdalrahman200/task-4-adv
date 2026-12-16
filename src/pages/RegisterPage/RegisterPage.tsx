@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import Form from "../../components/Form/Form"
+import Form from "../../components/AuthForm/Form"
 import type { InputInterface, RegisterInterface } from "../../interfaces"
 import { Link, useNavigate } from "react-router-dom"
 import { Card } from "react-bootstrap"
@@ -19,6 +19,7 @@ const RegisterPage = () => {
 
 
 })
+ const [errorMessage, setError] = useState("");
 const inputs :Array<InputInterface>=[
         {
             type: "text",
@@ -63,6 +64,7 @@ const inputs :Array<InputInterface>=[
     const navigate = useNavigate()
     useEffect(()=>{
         if(data.email != ""){
+            setError("");
           const formData= new FormData()
           const fullName = `${data.first_name} ${data.last_name}`.trim()
           formData.append("first_name", data.first_name)
@@ -85,11 +87,20 @@ const inputs :Array<InputInterface>=[
           
             .then(res =>{ 
                 console.log(res)
+                 if (res.data?.token) {
                 localStorage.setItem("token", `Bearer ${res.data.token}`)
-          
-            navigate("/dashboard")})
-            .catch(error => console.log(error))
-
+          localStorage.setItem("userName", res.data.user.user_name);
+          localStorage.setItem("userImage", res.data.user.profile_image || "");
+            navigate("/dashboard")}
+        else {
+      const firstField = Object.keys(res.errors)[0];
+      setError(res.errors[firstField][0]);
+      console.log(errorMessage)
+    }})
+            .catch(error => {console.log(error)
+                  setError(error.message);
+                  console.log(errorMessage)
+            })
 
 
         }
@@ -110,6 +121,7 @@ const inputs :Array<InputInterface>=[
                 inputs={inputs}
                 submitTitle="SIGN UP"
                 setData={setData}
+                errorMessage={errorMessage}
             />
 
             <p className="text-center mt-4 mb-0">

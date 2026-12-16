@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
 import type { AddItemInterface, InputInterface } from "../interfaces"
 import axios from "axios"
-import Form from "../components/Form/Form"
+import Form from "../components/AuthForm/Form"
 import { useNavigate } from "react-router-dom"
+import ProductForm from "../components/productForm/ProductForm"
+import PageHeader from "../components/pageHeader/PageHeader"
 
 const AddItemPage = () => {
     const navigate = useNavigate()
@@ -32,26 +34,33 @@ const AddItemPage = () => {
             {
                 type: "text",
                 name: "name",
-                placeholder:"Enter the product name"
+                placeholder:"Enter the product name",
+                 label:"Name",
+                colMd:6
             },
-            {
-                type: "text",
-                name: "price",
-                placeholder:"Enter the product price"
-            },
+           
     {
                 type: "file",
                 name: "image",
-                placeholder:"image"
-            }
+                placeholder:"image",
+             label:"Image",
+                colMd:6
+            }, {
+                type: "text",
+                name: "price",
+                placeholder:"Enter the product price",
+                  label:"Price",
+                colMd:6
+            },
     
         ]
   return (
     <>
-    <Form
+    <PageHeader title="ADD NEW ITEM" />
+    <ProductForm
     inputs={inputs}
     setData={setData}
-    submitTitle="addItem"
+    submitTitle="Save"
 
 
     />

@@ -1,0 +1,31 @@
+.upload-box {
+
+  background-color: #F8F8FF;
+  border: 1px dashed rgba(56, 78, 183, 0.3);
+  cursor: pointer;
+}
+
+
+
+.upload-box.profile {
+  width: 100px;
+  height: 100px;
+}
+
+.upload-box.product {
+  width: 100%;
+  flex-grow: 1;
+  min-height: 0;
+
+  .upload-placeholder img {
+    width: 120px;
+    height: 108px;
+    object-fit: contain;
+  }
+
+  .preview-img {
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+  }
+}

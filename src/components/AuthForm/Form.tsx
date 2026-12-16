@@ -7,16 +7,18 @@ import {
 
 import type { InputInterface } from "../../interfaces";
 
-import { Form as BSForm, Button, Row, Col } from "react-bootstrap";
+import { Form as BSForm, Button, Row, Col, Alert } from "react-bootstrap";
 import "./Form.css"
+import ImageUpload from "../ImageUpload/ImageUpload";
 
 interface FormProps<T> {
   inputs: Array<InputInterface>;
   submitTitle: string;
   setData: Dispatch<SetStateAction<T>>;
+  errorMessage?: string;
+  
 }
-
-const Form = <T,>({ inputs, submitTitle, setData }: FormProps<T>) => {
+const Form = <T,>({ inputs, submitTitle, setData ,errorMessage}: FormProps<T>) => {
   const data = useRef<object>({});
 
   const sendData = (event: FormEvent) => {
@@ -27,6 +29,7 @@ const Form = <T,>({ inputs, submitTitle, setData }: FormProps<T>) => {
       submit: true,
     } as T);
   };
+  
 
   return (
     <BSForm onSubmit={sendData}>
@@ -37,18 +40,17 @@ const Form = <T,>({ inputs, submitTitle, setData }: FormProps<T>) => {
               <BSForm.Group>
                 {input.label && <BSForm.Label className="fw-medium lh-1 small custom-label">{input.label}</BSForm.Label>}
 
-                {input.type == "file" && input.oldValue ? (
-                  <img
-                    width={200}
-                    src={input.oldValue}
-                    alt="Old image"
-                    className="d-block mb-2"
-                  />
-                ) : (
-                  ""
-                )}
-
-                <BSForm.Control
+                {input.type === "file" ? (
+  <ImageUpload
+    oldValue={input.oldValue}
+    onChange={(file:File) => {
+      data.current = {
+        ...data.current,
+        [input.name]: file,
+      };
+    }}
+  />
+) : (<BSForm.Control
                 className="custom-input"
                   type={input.type}
                   name={input.name}
@@ -57,18 +59,12 @@ const Form = <T,>({ inputs, submitTitle, setData }: FormProps<T>) => {
                     data.current = {
                       ...data.current,
                       [event.target.name]:
-                        input.type == "file"
-                          ? (event.target as HTMLInputElement).files?.[0]
-                          : event.target.value,
+                        event.target.value,
                     };
                   }}
-                  required={
-                    input.type != "file" && input.oldValue
-                      ? true
-                      : !input.oldValue
-                  }
-                  defaultValue={input.type != "file" ? input.oldValue : ""}
-                />
+                  required
+                  defaultValue={input.oldValue}
+                />)}
               </BSForm.Group>
             </Col>
           );
@@ -82,7 +78,13 @@ const Form = <T,>({ inputs, submitTitle, setData }: FormProps<T>) => {
 >
   {submitTitle}
 </Button>
+        {errorMessage && (
+  <Alert variant="danger" className="mt-3">
+    {errorMessage}
+  </Alert>
+)}
     </BSForm>
+    
   );
 };
 

@@ -2,6 +2,10 @@
 
 :root {
   --bs-body-font-family: "Montserrat", sans-serif;
+}:root,
+body {
+  --bs-body-font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 body {

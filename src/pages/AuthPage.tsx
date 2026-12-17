@@ -11,7 +11,7 @@ const AuthPage = () => {
         >
             <Container
                 fluid
-                className="min-vh-100 d-flex justify-content-center align-items-center py-4"
+                className="min-vh-100 d-flex justify-content-center align-items-center py-4 py-md-2 py-xxl-4"
             >
                 <Outlet />
             </Container>

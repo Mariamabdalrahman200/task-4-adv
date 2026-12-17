@@ -114,7 +114,7 @@ const inputs :Array<InputInterface>=[
     title="SIGN UP"
     description="Fill in the following fields to create an account."
     focalXLogo={focalXLogo}
-    className="mb-4"
+    className="register-header"
 />
 
             <Form<RegisterInterface>
@@ -122,9 +122,10 @@ const inputs :Array<InputInterface>=[
                 submitTitle="SIGN UP"
                 setData={setData}
                 errorMessage={errorMessage}
+                 onCloseError={() => setError("")}
             />
 
-            <p className="text-center mt-4 mb-0">
+            <p className="text-center register-footer mb-0">
                 Do you have an account?
                 <Link className="auth-link" to="/"> Sign in</Link>
             </p>

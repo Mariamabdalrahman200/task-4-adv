@@ -7,7 +7,7 @@ import {
 
 import type { InputInterface } from "../../interfaces";
 
-import { Form as BSForm, Button, Row, Col, Alert } from "react-bootstrap";
+import { Form as BSForm, Button, Row, Col, Alert, Toast, ToastContainer } from "react-bootstrap";
 import "./Form.css"
 import ImageUpload from "../ImageUpload/ImageUpload";
 
@@ -16,9 +16,10 @@ interface FormProps<T> {
   submitTitle: string;
   setData: Dispatch<SetStateAction<T>>;
   errorMessage?: string;
+   onCloseError?: () => void;
   
 }
-const Form = <T,>({ inputs, submitTitle, setData ,errorMessage}: FormProps<T>) => {
+const Form = <T,>({ inputs, submitTitle, setData ,errorMessage,onCloseError}: FormProps<T>) => {
   const data = useRef<object>({});
 
   const sendData = (event: FormEvent) => {
@@ -78,10 +79,27 @@ const Form = <T,>({ inputs, submitTitle, setData ,errorMessage}: FormProps<T>) =
 >
   {submitTitle}
 </Button>
-        {errorMessage && (
-  <Alert variant="danger" className="mt-3">
-    {errorMessage}
-  </Alert>
+     
+
+ {errorMessage && (
+<ToastContainer
+  className="position-fixed bottom-0 start-50 translate-middle-x w-100 p-0"
+  style={{ zIndex: 1080, maxWidth: "476px" }}
+>
+  <Toast
+    show={Boolean(errorMessage)}
+    onClose={onCloseError}
+    delay={2000}
+    autohide
+    className="w-100 rounded-top-4 rounded-bottom-0 border-0 bg-danger text-white shadow"
+  >
+    <Toast.Body className="text-center fw-medium fs-6 py-4">
+      {errorMessage}
+    </Toast.Body>
+  </Toast>
+</ToastContainer>
+
+
 )}
     </BSForm>
     

@@ -77,6 +77,7 @@ const LoginPage = () => {
                 submitTitle="SIGN IN"
                 setData={setData}
                 errorMessage={errorMessage}
+                 onCloseError={() => setError("")}
             />
     
 

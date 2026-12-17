@@ -5,3 +5,35 @@
 .auth-card-body-register {
    padding: 42px 21px 20px 30px;
 }
+
+.register-header {
+  margin-bottom: 24px;
+}
+
+.register-footer {
+  margin-top: 24px;
+}
+
+@media (max-height: 820px) and (min-width: 768px) {
+  .auth-card-body-register {
+    padding: 14px 21px 12px 30px;
+  }
+
+  .register-header {
+    margin-bottom: 10px;
+  }
+
+  .register-footer {
+    margin-top: 10px;
+  }
+
+  .auth-card-register .custom-label {
+    margin-bottom: 4px;
+  }
+
+  .auth-card-register .custom-input {
+    height: 36px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}

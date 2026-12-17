@@ -12,9 +12,11 @@ import axios from 'axios'
 import AddItemPage from './pages/AddItemPage.tsx'
 import EditItemPage from './pages/EditItemPage.tsx'
 import ShowItemPage from './pages/showItemPage/ShowItemPage.tsx';
+import FavPage from './pages/FavPage.tsx';
+import OrderListPage from './pages/OrderListPage.tsx';
 
 
-const getItems = async()=>{
+export const getItems = async()=>{
  const response = await axios.get("https://dashboard-back-api.wasmer.app/api/items" ,{
     headers :{
       "Accept": "application/json",
@@ -69,8 +71,15 @@ const routes = createBrowserRouter([
         path: "items/:id",
         element: <ShowItemPage />,
         loader: getItem
-      }
+      },
+     
     ]
+  },
+     { path: "/favorites",
+    element: <FavPage />,
+  },
+  { path: "/lorderli",
+    element: <OrderListPage />,
   },
   
 

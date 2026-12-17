@@ -1,6 +1,7 @@
 import "./ImageUpload.css"
 import { useRef, useState } from "react";
 import CloudIcon from "../../assets/img/Upload icon.svg"
+import defaultImg from "../../assets/img/item_img.png"
 interface ImageUploadProps {
     
   oldValue?: string;
@@ -12,6 +13,7 @@ const ImageUpload = ({ oldValue, onChange, pageType = "profile" }: ImageUploadPr
     const [imagePreview, setImagePreview] = useState<string | null>(
   oldValue ?? null
 );
+const [imgError, setImgError] = useState(false);
 const handleImageClick = () => {
   fileUploadRef.current?.click();
 };
@@ -21,6 +23,7 @@ const handleImageChange = (
   const file = event.target.files?.[0];
 
   if (file) {
+      setImgError(false);
     setImagePreview(URL.createObjectURL(file));
     onChange(file);
   }
@@ -38,8 +41,14 @@ const handleImageChange = (
   className={`upload-box ${pageType} d-flex justify-content-center align-items-center rounded-1 overflow-hidden`}
   onClick={handleImageClick}
 >
-  {imagePreview ? (
-  <img src={imagePreview} alt="Product preview" className="preview-img" />
+
+{imagePreview ? (
+  <img
+    src={imgError ? defaultImg : imagePreview}
+    alt="Product preview"
+    className="preview-img"
+    onError={() => setImgError(true)}
+  />
 ) : (
   <div className="upload-placeholder">
     <img src={CloudIcon} alt="Upload" />

@@ -50,3 +50,25 @@ height: 100vh;
   background-color: #F2EAE1 !important;
 }
 
+@media (max-width: 991px), (max-height: 800px) {
+  .custom-sidebar .offcanvas-header {
+    padding-bottom: 0;
+  }
+
+  .custom-sidebar .offcanvas-body {
+    padding: 12px 32px 20px;
+  }
+
+  .sidebar-logo {
+    margin-bottom: 28px;
+  }
+
+  .sidebar-profile {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-avatar {
+    max-width: clamp(95px, 16vh, 130px);
+  }
+}

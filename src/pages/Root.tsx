@@ -2,7 +2,6 @@ import { useEffect } from "react"
 import { Outlet, useNavigate } from "react-router-dom"
 import Sidebar from "../components/Sidebar/Sidebar";
 import focalXLogo from "../assets/img/logo.svg";
-import { FiPackage } from "react-icons/fi";
 import { BsBookmark } from "react-icons/bs";
 import productsIcon from "../assets/img/Vector (2).svg"
 import"./Root.css"
@@ -14,12 +13,12 @@ const sidebarItems = [
   },
   {
     content: "Favorites",
-    route: "/",
+    route: "/favorites",
     icon: <BsBookmark />,
   },
   {
     content: "order list",
-    route: "/",
+    route: "/lorderli",
     icon: <BsBookmark />,
   },
 ];

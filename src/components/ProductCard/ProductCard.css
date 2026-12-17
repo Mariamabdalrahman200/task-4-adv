@@ -1,7 +1,7 @@
 .product-card {
   position: relative;
   width: 100%;
-  max-width: 208px;
+   max-width: clamp(130px, 23vh, 208px);
   min-width: 108px;
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -29,7 +29,6 @@ background-color: rgba(242, 234, 225, 0.7);
   opacity: 0;
   visibility: hidden;
 
-  /* transition: opacity 0.3s ease; */
 }
 .product-card-hover h5{
     font-weight: 500;
@@ -49,6 +48,7 @@ background-color: rgba(242, 234, 225, 0.7);
 
 .btn-edit,
 .btn-delete {
+    flex: 1;
   width: 81px;
   height: 34px;
   border-radius: 4px;
@@ -69,4 +69,37 @@ background-color: rgba(242, 234, 225, 0.7);
 
 .btn-delete {
   background-color: #FE0000;
+}
+.delete-modal-dialog {
+  --bs-modal-width: 948px;
+  max-width: 948px;
+  width: 92%;
+}
+.delete-modal-content {
+border-radius: 20px;
+  padding-block: clamp(32px, 5.5vw, 80px);
+  padding-inline: clamp(24px, 9vw, 180px);
+  gap: clamp(28px, 5.5vw, 80px);
+   .delete-modal-title {
+    font-size: clamp(16px, 2vw, 22px);
+    color: #000000;
+  }
+}
+.m-footer{
+    flex-wrap: nowrap;
+     gap: clamp(16px, 13vw, 189px);
+     .modal-btn {
+      width: clamp(110px, 14vw, 199px);
+    height: clamp(44px, 4.5vw, 61px);
+    font-size: clamp(16px, 1.5vw, 22px);
+      background-color: #FEAF00;
+      border: none;
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: #FEAF00;
+        color: #ffffff;
+      }
+    }
 }

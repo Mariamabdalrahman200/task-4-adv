@@ -2,47 +2,52 @@ import { useLoaderData } from "react-router-dom";
 import "./ShowItemPage.css"
 import type { ItemInterface } from "../../interfaces";
 import PageHeader from "../../components/pageHeader/PageHeader";
-
+import { useState } from "react";
+import defaultImg from "../../assets/img/item_img.png";
+const formatDate = (dateString: string) => {
+  if (!dateString) return "";
+  return new Date(dateString).toLocaleDateString("en-GB");
+};
 const ShowItemPage = () => {
 const item = useLoaderData<ItemInterface>();
+ const [imgError, setImgError] = useState<boolean>(false);
 
   return (
     <div className="flex-grow-1 d-flex flex-column">
       <PageHeader title={item.name} />
 
-      <div className="show-item-content d-flex flex-column">
+      <div className="show-item-content flex-grow-1 d-flex flex-column align-items-center justify-content-between">
 
   
   <img
-    src={item.image}
-    alt={item.name}
-  />
+          src={imgError || !item.image ? defaultImg : item.image}
+          alt={item.name}
+          className="show-item-img"
+          onError={() => setImgError(true)}
+        />
 
 
-  <div className="item-info">
 
+    <div className="d-flex flex-column flex-sm-row align-items-center justify-content-sm-between w-100 gap-3">
 
-    <div className="d-flex justify-content-between">
+      <p className="item-detail mb-0">
+    Price: <span>{item.price}$</span>
+  </p>
 
-      <div>
-        <strong>Price:</strong>
-        <span>{item.price}$</span>
-      </div>
-
-      <div>
-        <strong>Added At:</strong>
-        <span>{item.created_at}</span>
-      </div>
+  <p className="item-detail mb-0">
+    Added At: <span>{formatDate(item.created_at)}</span>
+  </p>
 
     </div>
 
    
     <div className="d-flex justify-content-center">
-      <strong>Updated At:</strong>
-      <span>{item.updated_at}</span>
+   <p className="item-detail mb-0">
+    Updated At: <span>{formatDate(item.updated_at)}</span>
+  </p>
     </div>
 
-  </div>
+  
 
 </div>
     </div>

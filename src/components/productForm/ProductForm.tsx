@@ -1,5 +1,6 @@
 import {
   useRef,
+  useState,
   type Dispatch,
   type FormEvent,
   type SetStateAction,
@@ -7,7 +8,7 @@ import {
 
 import type { InputInterface } from "../../interfaces";
 
-import { Form as BSForm, Button, Row, Col } from "react-bootstrap";
+import { Form as BSForm, Button, Row, Col, Alert } from "react-bootstrap";
 import "./productForm.css"
 import ImageUpload from "../ImageUpload/ImageUpload";
 
@@ -18,11 +19,14 @@ interface ProductFormProps<T> {
   
 }
 const ProductForm = <T,>({ inputs, submitTitle, setData }: ProductFormProps<T>) => {
-  const data = useRef<object>({});
-
+  const data = useRef<Record<string, unknown>>({});
+const [errorMsg, setErrorMsg] = useState("");
   const sendData = (event: FormEvent) => {
     event.preventDefault();
-
+if (imageInput && !imageInput.oldValue && !data.current[imageInput.name]) {
+    setErrorMsg("Please select a product image first.");
+    return;
+  }
     setData({
       ...data.current,
       submit: true,
@@ -81,12 +85,18 @@ const imageInput = inputs.find(
         pageType="product"
         oldValue={imageInput.oldValue}
         onChange={(file: File) => {
+           setErrorMsg("");
           data.current = {
             ...data.current,
             [imageInput.name]: file,
           };
         }}
       />
+      {errorMsg && (
+  <Alert variant="danger" className="py-2 mt-2 mb-0">
+    {errorMsg}
+  </Alert>
+)}
     </BSForm.Group>
   )}
 </Col>

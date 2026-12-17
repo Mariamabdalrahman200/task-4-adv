@@ -51,19 +51,20 @@ const Sidebar = ({
               <div className="sidebar-logo d-inline-flex  align-self-center">
   <img src={logo} alt="" />
 </div>
-         <div className="sidebar-profile d-flex flex-column">
+         <div className="sidebar-profile d-flex flex-column align-items-center">
   <img
     src={userImage}
     alt=""
     className="sidebar-avatar rounded-circle object-fit-cover"
   />
-  <p className="sidebar-username mb-0 text-center">{userName}</p>
+  <p className="sidebar-username mb-0 w-100 text-center text-lg-start">{userName}</p>
 </div>     
 <nav  className="d-flex flex-column gap-2">
   {items.map((item) => (
     <NavLink
       key={item.content}
       to={item.route}
+      onClick={handleClose}
       className={({ isActive }) =>
         `sidebar-link d-flex  text-decoration-none text-dark ${isActive ? "active" : ""}`
       }

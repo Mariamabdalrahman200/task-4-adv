@@ -4,7 +4,6 @@ import type {
   InputInterface,
   ItemInterface,
 } from "../interfaces";
-import Form from "../components/AuthForm/Form";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import PageHeader from "../components/pageHeader/PageHeader";
@@ -71,7 +70,7 @@ const EditItemPage = () => {
   ];
 
   return (
-    <div>
+    <div className="flex-grow-1 d-flex flex-column">
       <PageHeader title="EDIT ITEM" />
      <ProductForm inputs={inputs} submitTitle="Save" setData={setData} />
     </div>
